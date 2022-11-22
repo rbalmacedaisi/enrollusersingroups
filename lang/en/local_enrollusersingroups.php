@@ -23,3 +23,5 @@
  */
 
 $string['pluginname'] = 'Enroll users in groups';
+$string['btn_add_user'] = 'Enroll users';
+$string['cancel'] = 'Cancel';

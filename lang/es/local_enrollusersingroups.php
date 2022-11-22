@@ -23,3 +23,5 @@
  */
 
 $string['pluginname'] = 'Matricular usuarios en grupos';
+$string['btn_add_user'] = 'Matricular usuario';
+$string['cancel'] = 'Cancelar';

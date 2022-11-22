@@ -30,10 +30,9 @@ defined('MOODLE_INTERNAL') || die();
 function local_enrollusersingroups_extend_navigation_course($navigation, $course, $context)
 {
     global $PAGE;
-
     if (has_capability('moodle/course:enrolreview', $context)) {
         // If we are inside the participants page, we need to add a AMD js file.
-        if ($PAGE->pagetype == 'course-view-participants' || $PAGE->pagetype == 'course-view-topics') {
+        if ($PAGE->pagetype == 'course-view-participants' || $PAGE->pagetype == 'course-view-topics' || $PAGE->pagetype == 'course-view-tiles') {
             $PAGE->requires->js_call_amd('local_enrollusersingroups/main', 'init');
         }
 
