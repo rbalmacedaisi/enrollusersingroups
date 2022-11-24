@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_enrollusersingroups';
-$plugin->version = 2022112200;
+$plugin->version = 2022112400;
 $plugin->release = 'v1.0.0';
 $plugin->requires = 2018051700;
 $plugin->maturity = MATURITY_STABLE;

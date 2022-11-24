@@ -32,4 +32,13 @@ $functions = array(
         'ajax' => true,
         'services' => array(MOODLE_OFFICIAL_MOBILE_SERVICE)
     ),
+    'local_enrollusersingroups_get_roles_for_courses' => array(
+        'classname' => 'local_enrollusersingroups\search_users',
+        'methodname' => 'execute',
+        'classpath' => 'local/enrollusersingroups/classes/external/get_roles_for_courses.php',
+        'description' => 'This function returns the roles for the courses',
+        'type' => 'read',
+        'ajax' => true,
+        'services' => array(MOODLE_OFFICIAL_MOBILE_SERVICE)
+    ),
 );
