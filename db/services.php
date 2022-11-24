@@ -41,4 +41,13 @@ $functions = array(
         'ajax' => true,
         'services' => array(MOODLE_OFFICIAL_MOBILE_SERVICE)
     ),
+    'local_enrollusersingroups_enroll_users' => array(
+        'classname' => 'local_enrollusersingroups\enroll_users',
+        'methodname' => 'execute',
+        'classpath' => 'local/enrollusersingroups/classes/external/enroll_users.php',
+        'description' => 'This function enrolls users in courses',
+        'type' => 'write',
+        'ajax' => true,
+        'services' => array(MOODLE_OFFICIAL_MOBILE_SERVICE)
+    ),
 );
