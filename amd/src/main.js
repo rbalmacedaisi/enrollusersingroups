@@ -23,7 +23,6 @@ import * as Ajax from 'core/ajax';
 import * as Str from 'core/str';
 export const init = () => {
     // eslint-disable-next-line no-console
-    console.log("We are in the participants page");
     groupModal();
 };
 
@@ -31,15 +30,25 @@ const groupModal = async () => {
     const title_modal = await Str.get_string('pluginname', 'local_enrollusersingroups');
     const addUserBtn = await Str.get_string('btn_add_user', 'local_enrollusersingroups');
     const cancelBtn = await Str.get_string('cancel', 'local_enrollusersingroups');
+    const enrollmentOptions = await Str.get_string('enrollment_options', 'local_enrollusersingroups')
+    const selectUsersLabel = await Str.get_string('select_users_label', 'local_enrollusersingroups')
+    const selectedItemsLabel = await Str.get_string('select_items_label', 'local_enrollusersingroups')
+    const selectUsersInstruction = await Str.get_string('select_users_instruction_label', 'local_enrollusersingroups')
+    const noSelectedUsersLabel = await Str.get_string('no_selected_users_label', 'local_enrollusersingroups')
+    const assignRoleLabel = await Str.get_string('assign_role_label', 'local_enrollusersingroups')
+    const assignGroupLabel = await Str.get_string('assign_group_label', 'local_enrollusersingroups')
+    const groupsButtonLabel = await Str.get_string('groups_button_label', 'local_enrollusersingroups')
+
+
     const groupOptions = []
 
     const new_div_content = document.createElement('div');
-    let htmlLp = `<button class="btn btn-primary my-1 ml-2" data-toggle="modal" data-target="#groupsModal">grupos</button>`;
+    let htmlLp = `<button class="btn btn-primary my-1 ml-2" data-toggle="modal" data-target="#groupsModal">${groupsButtonLabel}</button>`;
     new_div_content.innerHTML = htmlLp;
     document.querySelector('div[data-table-uniqueid]').appendChild(new_div_content);
     const new_modal_content = document.createElement('div');
 
-    let htmModal = `<div class="modal fade " id="groupsModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    let htmModal = `<div class="modal fade" id="groupsModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog modal-dialog-scrollable modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -51,12 +60,12 @@ const groupModal = async () => {
                 <div class="modal-body">
                     <div class="container">
                         <fieldset class="clearfix containsadvancedelements" id="id_main">
-                            <legend class="ftoggler">Opciones de matriculación</legend>
+                            <legend class="ftoggler">${enrollmentOptions}</legend>
                             <div class="fcontainer clearfix">
                                 <div id="fitem_id_groups_userlist" class="form-group row fitem">
                                     <div class="col-md-3 col-form-label d-flex pb-0 pr-md-0">
                                         <label class="d-inline word-break " for="">
-                                            Seleccionar usuarios
+                                            ${selectUsersLabel}
                                         </label>
                                         <div class="ml-1 ml-md-auto d-flex align-items-center align-self-start"></div>
                                     </div>
@@ -66,11 +75,11 @@ const groupModal = async () => {
                                         <select class="custom-select" id="" multiple=""aria-hidden="true" data-aria-hidden-tab-index="" tabindex="-1"           style="visibility: hidden; display: none;">
                                         </select>
                                         <div class="form-control-feedback invalid-feedback" id="id_error_userlist2"></div>
-                                        <span class="sr-only" id="">Ítems seleccioandos:</span>
+                                        <span class="sr-only" id="">${selectedItemsLabel}</span>
                                         
                                         <div class="form-autocomplete-selection w-100 form-autocomplete-multiple" id="results" aria-labelledby="" role="listbox" aria-atomic="true" tabindex="0" aria-multiselectable="true">
-                                            <span class="mb-3 mr-1" id="notselected">No hay selección</span>
-                                            <div class="form-control-feedback invalid-feedback" id="selected-user-empty-error" style="display:none;">Seleccione uno o más usuarios para matricular</div>
+                                            <span class="mb-3 mr-1" id="notselected">${noSelectedUsersLabel}</span>
+                                            <div class="form-control-feedback invalid-feedback" id="selected-user-empty-error" style="display:none;">${selectUsersInstruction}</div>
                                         </div>
                                         
                                         <div class="d-md-inline-block mr-md-2 position-relative">
@@ -84,7 +93,7 @@ const groupModal = async () => {
                                 <div id="fitem_id_roletoassign" class="form-group row fitem ">
                                     <div class="col-md-3 col-form-label d-flex pb-0 pr-md-0">
                                         <label class="d-inline word-break " for="id_roletoassign">
-                                            Asignar rol
+                                            ${assignRoleLabel}
                                         </label>
                         
                                         <div class="ml-1 ml-md-auto d-flex align-items-center align-self-start"></div>
@@ -99,7 +108,7 @@ const groupModal = async () => {
                                 <div id="fitem_id_groupstoassign" class="form-group row fitem ">
                                     <div class="col-md-3 col-form-label d-flex pb-0 pr-md-0">
                                         <label class="d-inline word-break " for="id_groupstoassign">
-                                            Asignar Grupo
+                                            ${assignGroupLabel}
                                         </label>
                         
                                         <div class="ml-1 ml-md-auto d-flex align-items-center align-self-start"></div>
@@ -125,12 +134,16 @@ const groupModal = async () => {
     document.querySelector('body').appendChild(new_modal_content);
 
     const inputDownArrow = document.getElementById('autocomplete-downarrow')
-    const input = document.querySelector('#dataUsers');
+    const input = document.getElementById('dataUsers');
     const list = document.getElementById("user-list");
     const enrolButton = document.getElementById("adduser");
+    const cancelButton = document.getElementById("cancel-button");
     const role_options = document.getElementById('id_roletoassign')
     const groups_options = document.getElementById('id_groupstoassign')
     const result = document.getElementById('results')
+    const groupsModal = document.getElementById('groupsModal')
+
+
 
     const urlParams = new URLSearchParams(window.location.search);
     const courseid = urlParams.get('id');
@@ -162,8 +175,6 @@ const groupModal = async () => {
             }
         },]);
         promise[0].done(function (response) {
-            console.log(response)
-
             data = [];
             for (const element of response) {
 
@@ -231,9 +242,6 @@ const groupModal = async () => {
         });
     });
 
-    // input.addEventListener("blur", function (event) {
-    //     // list.style.display = "none";
-    // }, true);
 
     //This Ajax call look for the available course groups and add them to the group select tag
     const groups_promise = Ajax.call([{
@@ -243,8 +251,6 @@ const groupModal = async () => {
         }
     },]);
     groups_promise[0].done(function (response) {
-        console.log(response)
-
         groups_options.innerHTML = '';
         response.forEach(element => {
             groupOptions.push({
@@ -271,7 +277,6 @@ const groupModal = async () => {
 
         const { roles } = response
         const parsedRoles = JSON.parse(roles)
-        console.log(parsedRoles);
         for (const key in parsedRoles) {
             if (Object.hasOwnProperty.call(parsedRoles, key)) {
                 role_options.innerHTML += `<option value="${key}">${parsedRoles[key]}</option>`
@@ -302,18 +307,23 @@ const groupModal = async () => {
         },]);
         enrol_promise[0].done(function (response) {
             const { success } = response
-            if (success) {
-                const selectedUsersTags = document.querySelectorAll('.user-badge')
-                for (const node of selectedUsersTags) {
-                    node.remove()
-                    document.getElementById('notselected').style.display = "block";
-                }
-                selectedUsers = []
-                document.getElementById('cancel-button').click()
-            }
+            if (success) cancelButton.click()
         }).fail(function (response) {
             window.console.error(response);
         });
     })
-
+    const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutationRecord) {
+            if (!mutationRecord.target.classList.contains('show')) {
+                const selectedUsersTags = document.querySelectorAll('.user-badge')
+                for (const node of selectedUsersTags) { node.remove() }
+                document.getElementById('notselected').style.display = "block";
+                selectedUsers = [], data = []
+                document.querySelectorAll("li.itemuser").forEach(el => { el.remove() })
+                inputDownArrow.click()
+                input.value = ""
+            }
+        });
+    });
+    observer.observe(groupsModal, { attributes: true, attributeFilter: ['class'] });
 } 

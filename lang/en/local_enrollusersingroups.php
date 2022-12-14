@@ -25,3 +25,11 @@
 $string['pluginname'] = 'Enroll users in groups';
 $string['btn_add_user'] = 'Enroll users';
 $string['cancel'] = 'Cancel';
+$string['enrollment_options'] = 'Enrollment options';
+$string['select_users_label'] = 'Select users';
+$string['select_items_label'] = 'Selected items:';
+$string['select_users_instruction_label'] = 'Select one or more users to enroll';
+$string['no_selected_users_label'] = 'No selection';
+$string['assign_role_label'] = 'Assign role';
+$string['assign_group_label'] = 'Assign  group';
+$string['groups_button_label'] = 'Groups';
