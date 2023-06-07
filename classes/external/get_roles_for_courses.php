@@ -75,7 +75,6 @@ class get_roles_for_courses extends external_api {
 
         // Get the list of roles that can be assigned in the course context.
         $roles = get_assignable_roles(context_course::instance($courseid), ROLENAME_BOTH, false);
-        
         return ['roles' => json_encode($roles)];
     }
 
@@ -85,11 +84,9 @@ class get_roles_for_courses extends external_api {
      * @return external_description
      */
     public static function execute_returns() {         
-        return new external_multiple_structure(
-            new external_single_structure(
-                array(
-                    'roles' => new external_value(PARAM_RAW, 'A JSON string with the information related to the roles.'),
-                )
+        return new external_single_structure(
+            array(
+                'roles' => new external_value(PARAM_RAW, 'A JSON string with the information related to the roles.'),
             )
         );
     }

@@ -25,3 +25,14 @@
 $string['pluginname'] = 'Matricular usuarios en grupos';
 $string['btn_add_user'] = 'Matricular usuario';
 $string['cancel'] = 'Cancelar';
+$string['enrollment_options'] = 'Opciones de matriculación';
+$string['select_users_label'] = 'Seleccionar usuarios';
+$string['select_items_label'] = 'Ítems seleccionados:';
+$string['select_users_instruction_label'] = 'Seleccione uno o más usuarios para matricular';
+$string['no_selected_users_label'] = 'No hay selección';
+$string['assign_role_label'] = 'Asignar rol';
+$string['assign_group_label'] = 'Asignar Grupo';
+$string['groups_button_label'] = 'Grupos';
+
+
+

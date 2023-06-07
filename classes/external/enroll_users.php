@@ -42,6 +42,8 @@ require_once($CFG->libdir . '/enrollib.php');
 // Require the externallib of the manual enrollment method.
 require_once($CFG->dirroot . '/enrol/manual/externallib.php');
 
+require_once($CFG->dirroot . '/group/lib.php');
+
 /**
  * External function 'local_soluttolms_core_enroll_users' implementation.
  *
@@ -76,7 +78,8 @@ class enroll_users extends external_api {
      */
     public static function execute($courseid, $roleid, $userids, $groupid) {
         global $DB;
-        
+        //print_object($roleid);
+        //die();
         // Validate the parameters.
         $params = self::validate_parameters(self::execute_parameters(), array(
             'courseid' => $courseid,
@@ -96,24 +99,22 @@ class enroll_users extends external_api {
 
         // Is this group related to the course?
         if ($group->courseid != $courseid) {
-            return ['success' => true, 'msg' => "The group doesn't belings to the course."];
+            return ['success' => true, 'msg' => "The group doesn't belongs to the course."];
         }
 
         // Enroll the users in the group.
         foreach ($userids as $userid) {
             // Enroll the user.
-            enrol_manual_external::enrol_users(array(
-                'enrolments' => array(
+            enrol_manual_external::enrol_users(["enrollments" => 
                     array(
                         'roleid' => $roleid,
                         'userid' => $userid,
                         'courseid' => $courseid,
-                    )
-                )
-            ));
+                    )]);
 
             groups_add_member($group, $userid);
         }
+        
         
         return ['success' => true, 'msg' => 'ok'];
     }
@@ -124,13 +125,12 @@ class enroll_users extends external_api {
      * @return external_description
      */
     public static function execute_returns() {         
-        return new external_multiple_structure(
+        return
             new external_single_structure(
                 array(
                     'success' => new external_value(PARAM_BOOL, 'Success'),
                     'msg' => new external_value(PARAM_TEXT, 'Message'),
                 )
-            )
-        );
+            );
     }
 }
