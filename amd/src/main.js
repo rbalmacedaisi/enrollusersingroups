@@ -161,6 +161,15 @@ const groupModal = async () => {
         }
     })
 
+    var elemento = document.getElementById("user-list");
+    document.addEventListener("mousedown", function (evento) {
+        if (evento.target !== elemento && !elemento.contains(evento.target)) {
+            if (list.style.display === "block") {
+                list.style.display = 'none';
+            }
+        }
+    });
+
     //This event listener search for the potential users to be enrolled in the course
     input.addEventListener('input', function (e) {
         const promise = Ajax.call([{
@@ -308,6 +317,7 @@ const groupModal = async () => {
         enrol_promise[0].done(function (response) {
             const { success } = response
             if (success) cancelButton.click()
+            location.reload();
         }).fail(function (response) {
             window.console.error(response);
         });
