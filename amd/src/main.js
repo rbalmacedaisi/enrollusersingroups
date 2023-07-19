@@ -43,7 +43,7 @@ const groupModal = async () => {
     const groupOptions = []
 
     const new_div_content = document.createElement('div');
-    let htmlLp = `<button class="btn btn-primary my-1 ml-2" data-toggle="modal" data-target="#groupsModal">${groupsButtonLabel}</button>`;
+    let htmlLp = `<button class="btn btn-primary my-1 ml-2" data-toggle="modal" data-target="#groupsModal" id="btnGroupsModal" style="display: none;">${groupsButtonLabel}</button>`;
     new_div_content.innerHTML = htmlLp;
     document.querySelector('div[data-table-uniqueid]').appendChild(new_div_content);
     const new_modal_content = document.createElement('div');
@@ -270,6 +270,13 @@ const groupModal = async () => {
             })
             groups_options.innerHTML += `<option value="${element.id}">${element.name}</option>`;
         });
+        window.console.log('btnGroupsModal', response, response.length)
+        if (response.length != 0) {
+            const btnGroupsModal = document.querySelector('#btnGroupsModal');
+            if (btnGroupsModal) {
+                btnGroupsModal.style.display = 'inherit';
+            }
+        }
 
     }).fail(function (response) {
         window.console.error(response);
